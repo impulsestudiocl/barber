@@ -408,6 +408,8 @@ function iniciarCortes() {
   const botones = $$('.carta__item');
   const chkBarba = $('[data-barba]');
   const reservar = $('[data-reservar-corte]');
+  const fotos = $$('[data-foto]');
+  const credito = $('[data-credito]');
   const busto = new Busto(lienzo, { dpr: dpr([1, 1.5, 2]), sp: [8.5, 7, 5.8][nivel], reducido });
   const pasoBusto = (t) => busto.paso(t);
   let elegido = botones[0], interactuo = false, demo = 0, visible = false, listo = false;
@@ -417,7 +419,18 @@ function iniciarCortes() {
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b === elegido)));
     const texto = elegido.dataset.nombre;
     nombre.textContent = barba ? `${texto} con barba` : texto;
-    reservar.href = linkWa(`Hola Gangzta, quiero agendar un ${texto.toLowerCase()}${barba ? ' con barba' : ''}.`);
+    const corte = elegido.dataset.corte;
+    let foto = null;
+    fotos.forEach((f) => {
+      const on = f.dataset.foto === corte;
+      f.toggleAttribute('data-activa', on);
+      if (on) foto = f;
+    });
+    if (foto) {
+      foto.loading = 'eager';
+      credito.textContent = foto.dataset.autor;
+      credito.href = foto.dataset.fuente;
+    }
     if (busto.cambiar(elegido.dataset.corte, barba)) correr(pasoBusto);
   }
   function detenerDemo() {
@@ -444,6 +457,19 @@ function iniciarCortes() {
     detenerDemo();
     aplicar();
   });
+  reservar.addEventListener('click', () => {
+    detenerDemo();
+    reserva?.elegir(elegido.dataset.corte, chkBarba.checked);
+  });
+  // Precarga las fotos cuando la sección se acerca, para que el cambio sea inmediato.
+  new IntersectionObserver(
+    ([en], io) => {
+      if (!en.isIntersecting) return;
+      fotos.forEach((f) => (f.loading = 'eager'));
+      io.disconnect();
+    },
+    { rootMargin: '100% 0px' }
+  ).observe(sec);
   new IntersectionObserver(
     ([en]) => {
       if (en.isIntersecting && !listo) {
@@ -468,6 +494,174 @@ function iniciarCortes() {
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Reserva: corte, día y hora. Arma el mensaje y abre WhatsApp.
+// ---------------------------------------------------------------------------
+const CORTES = {
+  lowfade: { nombre: 'Low fade peinado atrás', precio: 10000 },
+  crop: { nombre: 'Mid fade con crop y raya', precio: 11000 },
+  buzz: { nombre: 'Buzz cut', precio: 7000 },
+  taper: { nombre: 'Taper a tijera', precio: 12000 },
+  mullet: { nombre: 'Mullet con burst fade', precio: 11000 },
+  nino: { nombre: 'Corte niño', precio: 8000 },
+};
+const PRECIO_BARBA = 5000;
+const INTERVALO = 30; // minutos entre horas disponibles
+const DIAS_RESERVA = 14;
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const pesos = (n) => '$' + n.toLocaleString('es-CL');
+const fmtFecha = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+function iniciarReserva() {
+  const form = $('[data-reserva]');
+  if (!form) return null;
+  const cajaDias = $('[data-r-dias]', form);
+  const cajaHoras = $('[data-r-horas]', form);
+  const aviso = $('[data-r-aviso]', form);
+  const resumen = $('[data-r-resumen]', form);
+  const total = $('[data-r-total]', form);
+  const error = $('[data-r-error]', form);
+  const chkBarba = $('[data-r-barba]', form);
+  const nombre = $('[data-r-nombre]', form);
+  const nota = $('[data-r-nota]', form);
+  let dia = null, hora = null;
+
+  // Días a partir de hoy, según la fecha en Chile.
+  function dias() {
+    const [y, m, d] = fmtFecha.format(new Date()).split('-').map(Number);
+    const lista = [];
+    for (let k = 0; k < DIAS_RESERVA; k++) {
+      const f = new Date(Date.UTC(y, m - 1, d + k));
+      lista.push({ k, sem: f.getUTCDay(), dia: f.getUTCDate(), mes: f.getUTCMonth(), clave: f.toISOString().slice(0, 10) });
+    }
+    return lista;
+  }
+  function horas(d) {
+    const [abre, cierra] = HORARIO[d.sem];
+    const minimo = d.k === 0 ? horaChile().min + 30 : 0;
+    const lista = [];
+    for (let t = abre; t + INTERVALO <= cierra; t += INTERVALO) if (t >= minimo) lista.push(t);
+    return lista;
+  }
+  const etiquetaDia = (d) => (d.k === 0 ? 'Hoy' : d.k === 1 ? 'Mañana' : DIAS_CORTOS[d.sem]);
+  const fraseDia = (d) => `${d.k === 0 ? 'hoy ' : d.k === 1 ? 'mañana ' : ''}${DIAS[d.sem]} ${d.dia} de ${MESES[d.mes]}`;
+
+  function pintarDias() {
+    const lista = dias();
+    cajaDias.replaceChildren(
+      ...lista.map((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip chip--dia';
+        b.dataset.clave = d.clave;
+        const sinHoras = !horas(d).length;
+        b.disabled = sinHoras;
+        b.setAttribute('aria-pressed', String(dia?.clave === d.clave));
+        b.innerHTML = `<span class="chip__arriba"></span><span class="chip__num"></span>`;
+        b.firstChild.textContent = etiquetaDia(d);
+        b.lastChild.textContent = String(d.dia);
+        b.setAttribute('aria-label', `${fraseDia(d)}${sinHoras ? ', sin horas disponibles' : ''}`);
+        b.addEventListener('click', () => {
+          dia = d;
+          hora = null;
+          pintarDias();
+          pintarHoras();
+          actualizar();
+        });
+        return b;
+      })
+    );
+    if (!dia) {
+      const primero = lista.find((d) => horas(d).length);
+      if (primero) {
+        dia = primero;
+        pintarDias();
+      }
+    }
+  }
+  function pintarHoras() {
+    if (!dia) return cajaHoras.replaceChildren();
+    const lista = horas(dia);
+    aviso.hidden = lista.length > 0;
+    if (!lista.length) aviso.textContent = 'Ya no quedan horas para este día. Elige otro.';
+    cajaHoras.replaceChildren(
+      ...lista.map((t) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.textContent = hhmm(t);
+        b.setAttribute('aria-pressed', String(hora === t));
+        b.addEventListener('click', () => {
+          hora = t;
+          $$('.chip', cajaHoras).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          error.hidden = true;
+          actualizar();
+        });
+        return b;
+      })
+    );
+  }
+  const corteElegido = () => CORTES[form.elements.corte.value] || CORTES.lowfade;
+  function actualizar() {
+    const c = corteElegido();
+    const barba = chkBarba.checked;
+    total.textContent = pesos(c.precio + (barba ? PRECIO_BARBA : 0));
+    const que = `${c.nombre}${barba ? ' con barba' : ''}`;
+    resumen.textContent = dia && hora != null ? `${que}, ${fraseDia(dia)} a las ${hhmm(hora)}.` : `${que}. Falta elegir ${dia ? 'la hora' : 'el día y la hora'}.`;
+  }
+  form.addEventListener('change', actualizar);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let falta = '';
+    if (!dia || hora == null) falta = 'Elige un día y una hora.';
+    else if (!nombre.value.trim()) falta = 'Escribe tu nombre para la reserva.';
+    if (falta) {
+      error.textContent = falta;
+      error.hidden = false;
+      (!dia || hora == null ? cajaHoras : nombre).scrollIntoView({ block: 'center', behavior: reducido ? 'auto' : 'smooth' });
+      if (falta.includes('nombre')) nombre.focus();
+      return;
+    }
+    error.hidden = true;
+    const c = corteElegido();
+    const barba = chkBarba.checked;
+    const extra = nota.value.trim();
+    const texto =
+      `Hola Gangzta, soy ${nombre.value.trim()}. Quiero reservar hora:\n` +
+      `• Corte: ${c.nombre}${barba ? ' + barba perfilada' : ''}\n` +
+      `• Día: ${fraseDia(dia)}\n` +
+      `• Hora: ${hhmm(hora)}\n` +
+      `• Total referencial: ${pesos(c.precio + (barba ? PRECIO_BARBA : 0))}` +
+      (extra ? `\n• Comentario: ${extra}` : '') +
+      `\n¿Me confirman si está disponible?`;
+    window.open(linkWa(texto), '_blank', 'noopener');
+  });
+
+  pintarDias();
+  pintarHoras();
+  actualizar();
+  // Si la página queda abierta, las horas de hoy se van cerrando.
+  setInterval(() => {
+    const clave = dia?.clave;
+    dia = dias().find((d) => d.clave === clave && horas(d).length) || null;
+    if (hora != null && (!dia || !horas(dia).includes(hora))) hora = null;
+    pintarDias();
+    pintarHoras();
+    actualizar();
+  }, 60000);
+
+  return {
+    elegir(corte, barba) {
+      const r = form.querySelector(`input[name="corte"][value="${corte}"]`);
+      if (r) r.checked = true;
+      chkBarba.checked = !!barba;
+      actualizar();
+    },
+  };
+}
+let reserva = null;
 
 // ---------------------------------------------------------------------------
 // Pie: el pelo vuelve a crecer.
@@ -579,7 +773,7 @@ function iniciarFlotante() {
     const tapado = [...vis.values()].some(Boolean);
     flot.classList.toggle('flotante--visible', !tapado);
   });
-  $$('.portada, .visita, .pie').forEach((el) => io.observe(el));
+  $$('.portada, .reserva, .visita, .pie').forEach((el) => io.observe(el));
 }
 
 async function arrancar() {
@@ -588,6 +782,7 @@ async function arrancar() {
   iniciarSonido();
   iniciarFlotante();
   iniciarModoTactil();
+  reserva = iniciarReserva();
 
   const cargador = $('.cargador');
   let visto = false;

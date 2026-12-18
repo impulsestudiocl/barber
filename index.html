@@ -62,6 +62,7 @@
       <span class="marca__gotica">Gangzta</span><span class="marca__sub">Barbershop</span>
     </a>
     <nav class="menu" aria-label="Secciones">
+      <a href="#reservar">Reservar</a>
       <a href="#degradado">El degradado</a>
       <a href="#cortes">Cortes y precios</a>
       <a href="#visita">Horario y dirección</a>
@@ -69,10 +70,10 @@
     <button class="sonido" type="button" aria-pressed="false">
       <span class="sonido__barras" aria-hidden="true"><i></i><i></i><i></i></span>Sonido
     </button>
-    <a class="boton boton--claro cabecera__reservar" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar</a>
+    <a class="boton boton--claro cabecera__reservar" href="#reservar">Reservar hora</a>
   </header>
 
-  <a class="flotante boton boton--azul" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  <a class="flotante boton boton--azul" href="#reservar">Reservar hora</a>
 
   <main id="contenido">
     <section class="portada" id="inicio" aria-labelledby="titulo-portada">
@@ -82,13 +83,64 @@
         <p class="portada__dato">Barbería en Maipú<br>Monumento 1750, local F</p>
         <div class="portada__centro">
           <p class="portada__pista" data-pista>Mantén presionado y arrastra. La máquina es tuya.</p>
-          <button class="portada__modo boton boton--claro" type="button" aria-pressed="false" data-modo>Tomar la máquina</button>
+          <div class="portada__acciones">
+            <a class="boton boton--claro portada__reservar" href="#reservar">Reservar hora</a>
+            <button class="portada__modo boton boton--linea" type="button" aria-pressed="false" data-modo>Tomar la máquina</button>
+          </div>
         </div>
         <p class="portada__estado">
           <span class="portada__luz" aria-hidden="true"></span><span data-estado-corto>Abierto todos los días</span><br>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Gangzta%20Barbershop%20Maip%C3%BA" target="_blank" rel="noopener">4,6 en Google, 309 reseñas</a>
         </p>
       </div>
+    </section>
+
+
+    <section class="reserva" id="reservar" aria-labelledby="t-reserva">
+      <div class="reserva__cabeza">
+        <h2 class="reserva__titulo" id="t-reserva">Reserva tu hora</h2>
+        <p class="reserva__intro">Elige corte, día y hora. Te llevamos a WhatsApp con el mensaje listo y la barbería te confirma la hora.</p>
+      </div>
+      <form class="reserva__form" data-reserva novalidate>
+        <fieldset class="reserva__paso">
+          <legend><span class="reserva__num">1</span>Corte</legend>
+          <div class="reserva__cortes" data-r-cortes>
+            <label class="opcion-corte"><input type="radio" name="corte" value="lowfade" checked><img src="https://images.unsplash.com/photo-1762914395007-03ca29612b9f?w=240&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=70" alt="" width="120" height="120" loading="lazy"><span class="opcion-corte__nombre">Low fade peinado atrás</span><span class="opcion-corte__precio">$10.000</span></label>
+            <label class="opcion-corte"><input type="radio" name="corte" value="crop"><img src="https://images.unsplash.com/photo-1578390432942-d323db577792?w=240&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=70" alt="" width="120" height="120" loading="lazy"><span class="opcion-corte__nombre">Mid fade con crop y raya</span><span class="opcion-corte__precio">$11.000</span></label>
+            <label class="opcion-corte"><input type="radio" name="corte" value="buzz"><img src="https://images.unsplash.com/photo-1729195841421-8dc8caef2a60?w=240&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=70" alt="" width="120" height="120" loading="lazy"><span class="opcion-corte__nombre">Buzz cut</span><span class="opcion-corte__precio">$7.000</span></label>
+            <label class="opcion-corte"><input type="radio" name="corte" value="taper"><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=240&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=70" alt="" width="120" height="120" loading="lazy"><span class="opcion-corte__nombre">Taper a tijera</span><span class="opcion-corte__precio">$12.000</span></label>
+            <label class="opcion-corte"><input type="radio" name="corte" value="mullet"><img src="https://images.unsplash.com/photo-1700585560130-84a0a58e420f?w=240&amp;h=240&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=70" alt="" width="120" height="120" loading="lazy"><span class="opcion-corte__nombre">Mullet con burst fade</span><span class="opcion-corte__precio">$11.000</span></label>
+            <label class="opcion-corte opcion-corte--texto"><input type="radio" name="corte" value="nino"><span class="opcion-corte__nombre">Corte niño, hasta 12 años</span><span class="opcion-corte__precio">$8.000</span></label>
+          </div>
+          <label class="barba reserva__barba">
+            <input type="checkbox" name="barba" data-r-barba>
+            <span class="barba__texto">Sumar barba perfilada</span>
+            <span class="carta__precio">+$5.000</span>
+          </label>
+        </fieldset>
+        <fieldset class="reserva__paso">
+          <legend><span class="reserva__num">2</span>Día</legend>
+          <div class="reserva__dias" data-r-dias></div>
+        </fieldset>
+        <fieldset class="reserva__paso">
+          <legend><span class="reserva__num">3</span>Hora</legend>
+          <div class="reserva__horas" data-r-horas></div>
+          <p class="reserva__aviso" data-r-aviso hidden></p>
+        </fieldset>
+        <div class="reserva__paso reserva__datos">
+          <p class="reserva__leyenda"><span class="reserva__num">4</span>Tus datos</p>
+          <label class="campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="given-name" maxlength="40" required data-r-nombre></label>
+          <label class="campo"><span>Comentario <em>(opcional)</em></span><input type="text" name="nota" maxlength="120" placeholder="Ej.: diseño a navaja en el costado" data-r-nota></label>
+          <div class="reserva__resumen" aria-live="polite">
+            <p data-r-resumen>Elige día y hora.</p>
+            <p class="reserva__total"><span>Total referencial</span><strong data-r-total>$10.000</strong></p>
+          </div>
+          <p class="reserva__error" data-r-error role="alert" hidden></p>
+          <button class="boton boton--azul reserva__enviar" type="submit">Reservar por WhatsApp</button>
+          <p class="reserva__nota">Se abre WhatsApp con tu reserva escrita. ¿Prefieres hablar? <a href="tel:+56986489811">Llama al +56 9 8648 9811</a>.</p>
+        </div>
+      </form>
+      <noscript><p class="reserva__intro"><a class="boton" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar por WhatsApp</a></p></noscript>
     </section>
 
     <section class="manifiesto" aria-labelledby="t-manifiesto">
@@ -125,12 +177,26 @@
     <section class="cortes" id="cortes" aria-labelledby="t-cortes">
       <div class="cortes__cabeza">
         <h2 class="cortes__titulo" id="t-cortes">Mismo tipo, otro corte.</h2>
-        <p class="cortes__intro">Elige un corte y mira cómo le queda. El precio es por corte; la barba se suma aparte.</p>
+        <p class="cortes__intro">Elige un corte y mira una foto real de cómo queda. El precio es por corte; la barba se suma aparte.</p>
       </div>
       <div class="cortes__cuerpo">
         <figure class="cortes__busto">
-          <canvas aria-hidden="true"></canvas>
-          <figcaption class="cortes__nombre" aria-live="polite">Low fade peinado atrás</figcaption>
+          <div class="cortes__foto">
+            <img src="https://images.unsplash.com/photo-1762914395007-03ca29612b9f?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72" srcset="https://images.unsplash.com/photo-1762914395007-03ca29612b9f?w=560&amp;h=685&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 560w, https://images.unsplash.com/photo-1762914395007-03ca29612b9f?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 900w" sizes="(max-width: 900px) 92vw, 55vw" alt="Hombre de perfil con low fade y el pelo peinado hacia atrás" width="900" height="1100" loading="lazy" data-foto="lowfade" data-autor="abolfazl babaei" data-fuente="https://unsplash.com/es/fotos/hombre-con-el-pelo-y-la-barba-peinados-hacia-atras-3a51XbqfJwE" data-activa>
+            <img src="https://images.unsplash.com/photo-1578390432942-d323db577792?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72" srcset="https://images.unsplash.com/photo-1578390432942-d323db577792?w=560&amp;h=685&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 560w, https://images.unsplash.com/photo-1578390432942-d323db577792?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 900w" sizes="(max-width: 900px) 92vw, 55vw" alt="Perfil de un joven con crop texturizado, degradado y raya marcada al costado" width="900" height="1100" loading="lazy" data-foto="crop" data-autor="Megan Bagshaw" data-fuente="https://unsplash.com/es/fotos/una-foto-en-blanco-y-negro-de-un-joven-YmaaUNbHHtw">
+            <img src="https://images.unsplash.com/photo-1729195841421-8dc8caef2a60?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72" srcset="https://images.unsplash.com/photo-1729195841421-8dc8caef2a60?w=560&amp;h=685&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 560w, https://images.unsplash.com/photo-1729195841421-8dc8caef2a60?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 900w" sizes="(max-width: 900px) 92vw, 55vw" alt="Joven con buzz cut parejo, rapado corto en toda la cabeza" width="900" height="1100" loading="lazy" data-foto="buzz" data-autor="pepi Nikolopoulou" data-fuente="https://unsplash.com/es/fotos/un-hombre-con-la-cabeza-rapada-y-una-sudadera-con-capucha-zrXPi77Yh8I">
+            <img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72" srcset="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=560&amp;h=685&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 560w, https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 900w" sizes="(max-width: 900px) 92vw, 55vw" alt="Barbero trabajando con tijera un corte clásico con costados rebajados" width="900" height="1100" loading="lazy" data-foto="taper" data-autor="Mr Shave" data-fuente="https://unsplash.com/es/fotos/barbero-recortando-barba-en-salon-4k60yfGy7fU">
+            <img src="https://images.unsplash.com/photo-1700585560130-84a0a58e420f?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72" srcset="https://images.unsplash.com/photo-1700585560130-84a0a58e420f?w=560&amp;h=685&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 560w, https://images.unsplash.com/photo-1700585560130-84a0a58e420f?w=900&amp;h=1100&amp;fit=crop&amp;crop=faces&amp;auto=format&amp;q=72 900w" sizes="(max-width: 900px) 92vw, 55vw" alt="Hombre de perfil con mullet, degradado alrededor de la oreja y largo atrás" width="900" height="1100" loading="lazy" data-foto="mullet" data-autor="Good Faces" data-fuente="https://unsplash.com/es/fotos/un-hombre-con-bigote-parado-frente-a-una-pared-azul-SmGJsVTtbsg">
+            <span class="cortes__etiqueta">Foto real</span>
+          </div>
+          <div class="cortes__modelo">
+            <canvas aria-hidden="true"></canvas>
+            <span class="cortes__etiqueta cortes__etiqueta--modelo">Modelo</span>
+          </div>
+          <figcaption class="cortes__pie">
+            <span class="cortes__nombre" aria-live="polite">Low fade peinado atrás</span>
+            <span class="cortes__credito">Foto referencial: <a data-credito href="https://unsplash.com/es/fotos/hombre-con-el-pelo-y-la-barba-peinados-hacia-atras-3a51XbqfJwE" target="_blank" rel="noopener">abolfazl babaei</a> en Unsplash</span>
+          </figcaption>
         </figure>
         <div class="cortes__carta">
           <ul class="carta">
@@ -166,7 +232,7 @@
             <div><dt>Diseño a navaja</dt><dd>desde $2.000</dd></div>
             <div><dt>Corte niño, hasta 12 años</dt><dd>$8.000</dd></div>
           </dl>
-          <a class="boton cortes__reservar" data-reservar-corte href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar este corte por WhatsApp</a>
+          <a class="boton cortes__reservar" data-reservar-corte href="#reservar">Reservar este corte</a>
         </div>
       </div>
     </section>
