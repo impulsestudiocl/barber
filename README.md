@@ -11,4 +11,4 @@ Sin dependencias ni paso de compilación: se publica tal cual con GitHub Pages (
 
 Los precios de la carta son referenciales: confírmalos con la barbería antes de compartir el sitio.
 
-Las fotos de referencia de los cortes son de Unsplash (licencia libre, con crédito al fotógrafo en la página) y se cargan desde su CDN. Para usar fotos propias de la barbería, cambia las URL de `data-foto` en `index.html` y las miniaturas de la sección de reserva.
+Las fotos de referencia de los cortes son de Unsplash (licencia libre, con crédito al fotógrafo en la página) y están en `img/cortes/`. Para usar fotos propias de la barbería, reemplaza esos archivos manteniendo los nombres (y actualiza el crédito en `data-autor`).

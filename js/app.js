@@ -612,36 +612,51 @@ function iniciarReserva() {
     resumen.textContent = dia && hora != null ? `${que}, ${fraseDia(dia)} a las ${hhmm(hora)}.` : `${que}. Falta elegir ${dia ? 'la hora' : 'el día y la hora'}.`;
   }
   form.addEventListener('change', actualizar);
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    let falta = '';
-    if (!dia || hora == null) falta = 'Elige un día y una hora.';
-    else if (!nombre.value.trim()) falta = 'Escribe tu nombre para la reserva.';
-    if (falta) {
-      error.textContent = falta;
-      error.hidden = false;
-      (!dia || hora == null ? cajaHoras : nombre).scrollIntoView({ block: 'center', behavior: reducido ? 'auto' : 'smooth' });
-      if (falta.includes('nombre')) nombre.focus();
-      return;
-    }
-    error.hidden = true;
+  const enviar = $('[data-r-enviar]', form);
+  function mensaje() {
     const c = corteElegido();
     const barba = chkBarba.checked;
     const extra = nota.value.trim();
-    const texto =
+    return (
       `Hola Gangzta, soy ${nombre.value.trim()}. Quiero reservar hora:\n` +
       `• Corte: ${c.nombre}${barba ? ' + barba perfilada' : ''}\n` +
       `• Día: ${fraseDia(dia)}\n` +
       `• Hora: ${hhmm(hora)}\n` +
       `• Total referencial: ${pesos(c.precio + (barba ? PRECIO_BARBA : 0))}` +
       (extra ? `\n• Comentario: ${extra}` : '') +
-      `\n¿Me confirman si está disponible?`;
-    window.open(linkWa(texto), '_blank', 'noopener');
+      `\n¿Me confirman si está disponible?`
+    );
+  }
+  const falta = () => (!dia || hora == null ? 'Elige un día y una hora.' : !nombre.value.trim() ? 'Escribe tu nombre para la reserva.' : '');
+  // El botón es un enlace real a WhatsApp: su dirección se actualiza con cada cambio.
+  function actualizarEnlace() {
+    enviar.href = falta() ? '#reservar' : linkWa(mensaje());
+  }
+  form.addEventListener('input', actualizarEnlace);
+  form.addEventListener('change', actualizarEnlace);
+  form.addEventListener('click', () => setTimeout(actualizarEnlace));
+  enviar.addEventListener('click', (e) => {
+    actualizarEnlace();
+    const f = falta();
+    if (!f) {
+      error.hidden = true;
+      return;
+    }
+    e.preventDefault();
+    error.textContent = f;
+    error.hidden = false;
+    if (f.includes('nombre')) nombre.focus();
+    else cajaHoras.scrollIntoView({ block: 'center', behavior: reducido ? 'auto' : 'smooth' });
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    enviar.click();
   });
 
   pintarDias();
   pintarHoras();
   actualizar();
+  actualizarEnlace();
   // Si la página queda abierta, las horas de hoy se van cerrando.
   setInterval(() => {
     const clave = dia?.clave;
@@ -650,6 +665,7 @@ function iniciarReserva() {
     pintarDias();
     pintarHoras();
     actualizar();
+    actualizarEnlace();
   }, 60000);
 
   return {
@@ -658,6 +674,7 @@ function iniciarReserva() {
       if (r) r.checked = true;
       chkBarba.checked = !!barba;
       actualizar();
+      actualizarEnlace();
     },
   };
 }
