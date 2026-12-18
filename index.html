@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gangzta Barbershop | Barbería en Maipú</title>
+  <meta name="description" content="Barbería de barrio en Maipú. Degradados, tijera, barba y diseños a navaja en Monumento 1750, local F. Reserva por WhatsApp al +56 9 8648 9811.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Gangzta Barbershop, Maipú">
+  <meta property="og:description" content="Degradados, tijera, barba y diseños a navaja en Monumento 1750, Maipú. Pasa la máquina tú mismo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Grenze+Gotisch:wght@700..900&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="js/app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Gangzta Barbershop",
+    "telephone": "+56986489811",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Monumento 1750, local F",
+      "addressLocality": "Maipú",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:30", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:30" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="cargador" aria-hidden="true">
+    <p class="cargador__mm"><span data-mm>12</span><span class="cargador__u">mm</span></p>
+    <p class="cargador__marca">Gangzta</p>
+  </div>
+
+  <div class="maquina" aria-hidden="true">
+    <svg viewBox="0 0 60 88" width="60" height="88">
+      <path fill="#d5dade" d="M4 0h2.3v10H4zM8.2 0h2.3v10H8.2zM12.4 0h2.3v10h-2.3zM16.6 0h2.3v10h-2.3zM20.8 0h2.3v10h-2.3zM25 0h2.3v10H25zM29.2 0h2.3v10h-2.3zM33.4 0h2.3v10h-2.3zM37.6 0h2.3v10h-2.3zM41.8 0h2.3v10h-2.3zM46 0h2.3v10H46zM50.2 0h2.3v10h-2.3zM54.4 0h2.3v10h-2.3z"/>
+      <rect x="2" y="7" width="56" height="10" rx="2" fill="#eef0f1"/>
+      <rect x="2" y="7" width="56" height="3" fill="#aab1b7"/>
+      <path d="M5 17h50l-4 63a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z" fill="#0d0d0d"/>
+      <path d="M12 20l3 58" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round"/>
+      <rect x="25" y="36" width="10" height="22" rx="5" fill="#262626"/>
+      <rect x="27" y="39" width="6" height="9" rx="3" fill="#0B6FC6"/>
+    </svg>
+  </div>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio" aria-label="Gangzta Barbershop, ir al inicio">
+      <span class="marca__gotica">Gangzta</span><span class="marca__sub">Barbershop</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#degradado">El degradado</a>
+      <a href="#cortes">Cortes y precios</a>
+      <a href="#visita">Horario y dirección</a>
+    </nav>
+    <button class="sonido" type="button" aria-pressed="false">
+      <span class="sonido__barras" aria-hidden="true"><i></i><i></i><i></i></span>Sonido
+    </button>
+    <a class="boton boton--claro cabecera__reservar" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar</a>
+  </header>
+
+  <a class="flotante boton boton--azul" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar por WhatsApp</a>
+
+  <main id="contenido">
+    <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+      <canvas class="portada__lienzo" aria-hidden="true"></canvas>
+      <h1 class="portada__titulo" id="titulo-portada">Gangzta <span class="oculto">Barbershop, barbería en Maipú</span></h1>
+      <div class="portada__pie">
+        <p class="portada__dato">Barbería en Maipú<br>Monumento 1750, local F</p>
+        <div class="portada__centro">
+          <p class="portada__pista" data-pista>Mantén presionado y arrastra. La máquina es tuya.</p>
+          <button class="portada__modo boton boton--claro" type="button" aria-pressed="false" data-modo>Tomar la máquina</button>
+        </div>
+        <p class="portada__estado">
+          <span class="portada__luz" aria-hidden="true"></span><span data-estado-corto>Abierto todos los días</span><br>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Gangzta%20Barbershop%20Maip%C3%BA" target="_blank" rel="noopener">4,6 en Google, 309 reseñas</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="manifiesto" aria-labelledby="t-manifiesto">
+      <h2 class="manifiesto__titulo" id="t-manifiesto"><span>Aquí nadie</span> <span>corta</span> <span>al lote.</span></h2>
+      <div class="manifiesto__texto">
+        <p>Gangzta es una barbería de barrio en Maipú. Hacemos degradados, cortes a tijera, barba y diseños a navaja, con tiempo y con la máquina limpia.</p>
+        <p>Agenda por WhatsApp, llega a tu hora y sal mirándote en cada vidrio de la calle Monumento.</p>
+        <p class="manifiesto__nota">Espacio amigable con LGBTQ+. Aquí se le corta el pelo a todo el mundo.</p>
+      </div>
+    </section>
+
+    <section class="degradado" id="degradado" aria-labelledby="t-degradado">
+      <div class="degradado__escena">
+        <div class="degradado__texto">
+          <h2 class="degradado__titulo" id="t-degradado">Un degradado son cinco cortes que se ven como uno.</h2>
+          <p class="degradado__intro">Baja despacio: así se arma, peine por peine.</p>
+          <ol class="pasos">
+            <li><span class="pasos__peine">Peine 4</span><span class="pasos__mm">12 mm</span><p>Primera pasada. Deja parejo el largo que va a sostener todo lo de arriba.</p></li>
+            <li><span class="pasos__peine">Peine 3</span><span class="pasos__mm">9 mm</span><p>Un poco más abajo. Aquí empieza la sombra.</p></li>
+            <li><span class="pasos__peine">Peine 2</span><span class="pasos__mm">6 mm</span><p>La línea baja y el pelo queda a la mitad.</p></li>
+            <li><span class="pasos__peine">Peine 1</span><span class="pasos__mm">3 mm</span><p>Ya se asoma la piel. Es la parte que más se nota cuando está mal hecha.</p></li>
+            <li><span class="pasos__peine">Sin peine</span><span class="pasos__mm">a ras</span><p>Nuca y patillas a piel, con la máquina cerrada.</p></li>
+            <li><span class="pasos__peine">Difuminado</span><span class="pasos__mm">a mano</span><p>Máquina abierta, tijera y peineta para borrar cada escalón. Al final no se ve dónde termina un largo y empieza el otro.</p></li>
+          </ol>
+          <p class="degradado__detalle" aria-hidden="true"></p>
+        </div>
+        <div class="degradado__panel">
+          <canvas aria-hidden="true"></canvas>
+          <div class="degradado__linea" aria-hidden="true"><span class="degradado__guia">Peine 4, 12 mm</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cortes" id="cortes" aria-labelledby="t-cortes">
+      <div class="cortes__cabeza">
+        <h2 class="cortes__titulo" id="t-cortes">Mismo tipo, otro corte.</h2>
+        <p class="cortes__intro">Elige un corte y mira cómo le queda. El precio es por corte; la barba se suma aparte.</p>
+      </div>
+      <div class="cortes__cuerpo">
+        <figure class="cortes__busto">
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="cortes__nombre" aria-live="polite">Low fade peinado atrás</figcaption>
+        </figure>
+        <div class="cortes__carta">
+          <ul class="carta">
+            <li><button class="carta__item" type="button" aria-pressed="true" data-corte="lowfade" data-nombre="Low fade peinado atrás">
+              <span class="carta__nombre">Low fade peinado atrás</span><span class="carta__precio">$10.000</span>
+              <span class="carta__desc"><span>Degradado bajo, nuca limpia y todo el largo arriba para peinarlo hacia atrás.</span></span>
+            </button></li>
+            <li><button class="carta__item" type="button" aria-pressed="false" data-corte="crop" data-nombre="Mid fade con crop y raya">
+              <span class="carta__nombre">Mid fade con crop y raya</span><span class="carta__precio">$11.000</span>
+              <span class="carta__desc"><span>Degradado medio, flequillo texturizado hacia adelante y una raya a navaja en el costado.</span></span>
+            </button></li>
+            <li><button class="carta__item" type="button" aria-pressed="false" data-corte="buzz" data-nombre="Buzz cut">
+              <span class="carta__nombre">Buzz cut</span><span class="carta__precio">$7.000</span>
+              <span class="carta__desc"><span>Todo parejo con peine uno y medio. Se seca solo y no necesita peineta.</span></span>
+            </button></li>
+            <li><button class="carta__item" type="button" aria-pressed="false" data-corte="taper" data-nombre="Taper a tijera">
+              <span class="carta__nombre">Taper a tijera</span><span class="carta__precio">$12.000</span>
+              <span class="carta__desc"><span>Costados rebajados a tijera, sin llegar a la piel. Sirve igual para la pega que para el carrete.</span></span>
+            </button></li>
+            <li><button class="carta__item" type="button" aria-pressed="false" data-corte="mullet" data-nombre="Mullet con burst fade">
+              <span class="carta__nombre">Mullet con burst fade</span><span class="carta__precio">$11.000</span>
+              <span class="carta__desc"><span>Degradado en media luna alrededor de la oreja y el largo atrás.</span></span>
+            </button></li>
+          </ul>
+          <label class="barba">
+            <input type="checkbox" data-barba>
+            <span class="barba__texto">Sumar barba perfilada</span>
+            <span class="carta__precio">+$5.000</span>
+          </label>
+          <h3 class="extras__titulo">También hacemos</h3>
+          <dl class="extras">
+            <div><dt>Perfilado de cejas</dt><dd>$2.000</dd></div>
+            <div><dt>Diseño a navaja</dt><dd>desde $2.000</dd></div>
+            <div><dt>Corte niño, hasta 12 años</dt><dd>$8.000</dd></div>
+          </dl>
+          <a class="boton cortes__reservar" data-reservar-corte href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Reservar este corte por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visita" id="visita" aria-labelledby="t-visita">
+      <h2 class="oculto" id="t-visita">Horario y dirección</h2>
+      <p class="visita__estado" data-estado-palabra>Maipú</p>
+      <p class="visita__detalle" data-estado-detalle>De lunes a sábado de 10:30 a 20:00. Domingo de 11:00 a 15:30.</p>
+      <div class="visita__grid">
+        <div>
+          <h3>Horario</h3>
+          <table class="horario">
+            <caption class="oculto">Horario de atención</caption>
+            <tbody>
+              <tr data-dia="1"><th scope="row">Lunes</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="2"><th scope="row">Martes</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="3"><th scope="row">Miércoles</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="4"><th scope="row">Jueves</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="5"><th scope="row">Viernes</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="6"><th scope="row">Sábado</th><td>10:30 a 20:00</td></tr>
+              <tr data-dia="0"><th scope="row">Domingo</th><td>11:00 a 15:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Dónde estamos</h3>
+          <address class="visita__direccion">Monumento 1750, local F<br>Maipú, Región Metropolitana</address>
+          <p class="visita__plus">Código plus F6QR+89 Maipú</p>
+          <a class="boton boton--claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gangzta%20Barbershop%20Monumento%201750%20Maip%C3%BA" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <div>
+          <h3>Reservas</h3>
+          <div class="visita__botones">
+            <a class="boton boton--claro" href="https://wa.me/56986489811?text=Hola%20Gangzta%2C%20quiero%20agendar%20un%20corte." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <a class="boton boton--linea" href="tel:+56986489811">Llamar al +56 9 8648 9811</a>
+          </div>
+          <p class="visita__resenas">4,6 de 5 en Google, con 309 reseñas. <a href="https://www.google.com/maps/search/?api=1&amp;query=Gangzta%20Barbershop%20Maip%C3%BA" target="_blank" rel="noopener">Leer las reseñas</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <canvas class="pie__lienzo" aria-hidden="true"></canvas>
+    <div class="pie__arriba">
+      <p class="pie__frase">El pelo crece cerca de un centímetro al mes. Nos vemos en tres semanas.</p>
+      <p class="pie__legal">Gangzta Barbershop<br>Monumento 1750, local F, Maipú<br><a href="#inicio">Volver arriba</a></p>
+    </div>
+    <p class="pie__marca" aria-hidden="true">Gangzta</p>
+  </footer>
+</body>
+</html>
